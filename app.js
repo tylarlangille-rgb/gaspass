@@ -360,7 +360,7 @@ function render() {
 const V = {};
 /* ---------- start-up, sign-in and account ---------- */
 let AM = 'signup', WIPE = false;
-const LOGO = (cls = '') => `<img class="logo ${cls}" src="logo.jpg" alt="GasPass">`;
+const LOGO = (cls = '') => `<img class="banner ${cls}" src="banner.jpg" alt="GasPass">`;
 V.boot = () => {
   topEl.innerHTML = '';
   main.innerHTML = `<div class="auth"><div class="ahero">${LOGO(BOOTERR ? '' : 'pulse')}${BOOTERR ? `<p style="margin-top:20px">${esc(BOOTERR)}</p><button class="btn" data-act="retry-boot">Try again</button>` : ''}</div></div>`;
