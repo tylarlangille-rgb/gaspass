@@ -10,7 +10,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const fmt = n => Number(n).toLocaleString('en-CA');
 
 /* ---------- accounts & saved progress ---------- */
-const DEF = { name: '', theme: 'gas', xp: 0, streak: 0, last: '', read: {}, best: {}, known: {}, miss: {}, elo: 1000, w: 0, l: 0, dr: 0, exams: [], bh: [] };
+const DEF = { name: '', theme: 'red', xp: 0, streak: 0, last: '', read: {}, best: {}, known: {}, miss: {}, elo: 1000, w: 0, l: 0, dr: 0, exams: [], bh: [] };
 let S = Object.assign({}, DEF), ME = null, FB = null, signingUp = false, BOOTERR = '';
 const CFG = window.G2_FIREBASE || null;
 const LS = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -67,13 +67,13 @@ const AUTH = {
     save();
   }
 };
-const THEMES = [['gas', 'Gas yellow', '#FFC61A', '#C99200', '#16181B'], ['flame', 'Flame blue', '#1F5EFF', '#1240B8', '#FFFFFF'], ['orange', 'Safety orange', '#FF7A1A', '#C2540A', '#16181B'], ['red', 'Red tag', '#E23B2E', '#A3241A', '#FFFFFF'], ['mint', 'Mint', '#21C58E', '#118A60', '#16181B'], ['violet', 'Violet', '#7A3FF2', '#5524B8', '#FFFFFF'], ['pink', 'Pink', '#FF4F9A', '#C21E68', '#FFFFFF'], ['steel', 'Steel', '#5B6472', '#3A414C', '#FFFFFF']];
+const THEMES = [['red', 'GasPass red', '#E23B2E', '#A3241A', '#FFFFFF'], ['gas', 'Gas yellow', '#FFC61A', '#C99200', '#16181B'], ['flame', 'Flame blue', '#1F5EFF', '#1240B8', '#FFFFFF'], ['orange', 'Safety orange', '#FF7A1A', '#C2540A', '#16181B'], ['mint', 'Mint', '#21C58E', '#118A60', '#16181B'], ['violet', 'Violet', '#7A3FF2', '#5524B8', '#FFFFFF'], ['pink', 'Pink', '#FF4F9A', '#C21E68', '#FFFFFF'], ['steel', 'Steel', '#5B6472', '#3A414C', '#FFFFFF']];
 function applyTheme() {
   const t = THEMES.find(x => x[0] === S.theme) || THEMES[0], r = document.documentElement.style;
   r.setProperty('--yel', t[2]); r.setProperty('--yeld', t[3]); r.setProperty('--onyel', t[4]);
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t[2]);
 }
-const themeBar = () => `<div class="themes" role="radiogroup" aria-label="Theme colour">${THEMES.map(t => `<button class="sw ${(S.theme || 'gas') === t[0] ? 'on' : ''}" style="--c:${t[2]}" data-act="theme" data-v="${t[0]}" role="radio" aria-checked="${(S.theme || 'gas') === t[0]}" aria-label="${t[1]}" title="${t[1]}"></button>`).join('')}</div>`;
+const themeBar = () => `<div class="themes" role="radiogroup" aria-label="Theme colour">${THEMES.map(t => `<button class="sw ${(S.theme || 'red') === t[0] ? 'on' : ''}" style="--c:${t[2]}" data-act="theme" data-v="${t[0]}" role="radio" aria-checked="${(S.theme || 'red') === t[0]}" aria-label="${t[1]}" title="${t[1]}"></button>`).join('')}</div>`;
 const dstr = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 function touch() {
   const t = dstr(new Date()); if (S.last === t) return;
@@ -200,7 +200,7 @@ regulator: () => `<svg class="dg" viewBox="0 0 400 262"><path class="pipe" d="M8
 ${T(300, 66, 'Vent', B)}<path class="thin" d="M112 66H188"/>${T(10, 70, 'Spring', B)}${T(10, 86, 'loading', 'class="lb"')}<path class="thin" d="M98 112H120"/>${T(10, 110, 'Diaphragm', B)}${T(10, 126, 'sensing', 'class="lb"')}
 <path class="thin" d="M200 214V246H236"/>${T(240, 244, 'Valve: restricting', B)}${T(12, 182, 'Inlet', B)}${T(340, 182, 'Outlet', B)}</svg>`,
 propane: () => `<svg class="dg" viewBox="0 0 400 200"><rect x="10" y="90" width="150" height="72" rx="36" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><path d="M14 132H156A34 34 0 0 1 124 160H46A34 34 0 0 1 14 132Z" style="fill:#E86A12;opacity:.3"/>
-${T(85, 116, 'Propane tank', M + ' ' + B)}${T(85, 150, 'liquid ≤ 80 %', M + ' class="lb"')}<path class="pipe" d="M80 74h214v7H80z"/><rect x="82" y="81" width="6" height="10" style="fill:var(--ink)"/>
+${T(85, 116, 'Propane tank', M + ' ' + B)}${T(85, 150, 'liquid ≤ 80%', M + ' class="lb"')}<path class="pipe" d="M80 74h214v7H80z"/><rect x="82" y="81" width="6" height="10" style="fill:var(--ink)"/>
 <circle cx="85" cy="74" r="11" style="fill:var(--yel);stroke:#16181B;stroke-width:2"/><circle cx="285" cy="77" r="11" style="fill:var(--yel);stroke:#16181B;stroke-width:2"/>
 ${T(85, 50, '1st stage', M + ' ' + B)}${T(85, 34, '≈ 10 psig', M + ' class="lb"')}${T(270, 50, '2nd stage', M + ' ' + B)}${T(270, 34, '≈ 11 in. w.c.', M + ' class="lb"')}
 <rect x="300" y="20" width="10" height="170" style="fill:var(--ink3)"/><path class="pipe" d="M310 74h48v7h-48zM351 81h7v40h-7z"/><rect x="326" y="121" width="64" height="58" rx="6" class="mt"/>${T(358, 154, 'Appliance', M + ' style="font-size:12px;font-weight:700"')}${T(240, 112, 'House wall →', M + ' class="lb"')}</svg>`,
@@ -345,9 +345,9 @@ let Z = null, FC = null, BT = null, EX = null;
 let DIR = 'f', animT = 0;
 function anim(d) { main.classList.remove('a-f', 'a-b', 'a-t'); void main.offsetWidth; main.classList.add('a-' + d); clearTimeout(animT); animT = setTimeout(() => main.classList.remove('a-' + d), 520); }
 function go(o) { stopAll(); WIPE = false; R = Object.assign({ tab: R.tab }, o); render(); main.scrollTop = 0; anim(DIR); DIR = 'f'; }
-function header(title, back) {
+function header(title, back, brand) {
   const l = lvl(S.xp);
-  topEl.innerHTML = (back ? `<button class="back" data-act="${back}" aria-label="Back">‹</button>` : '') + `<h1>${esc(title)}</h1><button class="lvchip" data-act="me" aria-label="Your account"><span>Lv <b>${l.n}</b></span><span class="av sm">${esc((ME ? ME.name : '?')[0].toUpperCase())}</span></button>`;
+  topEl.innerHTML = (back ? `<button class="back" data-act="${back}" aria-label="Back">‹</button>` : '') + `<h1>${brand ? '<img class="logo" src="logo.jpg" alt="">' : ''}${esc(title)}</h1><button class="lvchip" data-act="me" aria-label="Your account"><span>Lv <b>${l.n}</b></span><span class="av sm">${esc((ME ? ME.name : '?')[0].toUpperCase())}</span></button>`;
 }
 function render() {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === R.tab));
@@ -360,23 +360,24 @@ function render() {
 const V = {};
 /* ---------- start-up, sign-in and account ---------- */
 let AM = 'signup', WIPE = false;
+const LOGO = (cls = '') => `<img class="logo ${cls}" src="logo.jpg" alt="GasPass">`;
 V.boot = () => {
   topEl.innerHTML = '';
-  main.innerHTML = `<div class="auth"><div class="ahero">${mascot('bob')}<h1>Blue Flame G2</h1><p>${BOOTERR ? esc(BOOTERR) : 'Loading your study kit…'}</p>${BOOTERR ? '<button class="btn" data-act="retry-boot">Try again</button>' : ''}</div></div>`;
+  main.innerHTML = `<div class="auth"><div class="ahero">${LOGO(BOOTERR ? '' : 'pulse')}${BOOTERR ? `<p style="margin-top:20px">${esc(BOOTERR)}</p><button class="btn" data-act="retry-boot">Try again</button>` : ''}</div></div>`;
 };
 V.auth = () => {
   topEl.innerHTML = '';
   const su = AM === 'signup';
-  main.innerHTML = `<div class="auth"><div class="ahero">${mascot('bob')}<h1>Blue Flame G2</h1><p>Ontario G2 gas technician exam prep: lessons, flashcards, battles and timed mock exams.</p></div>
-  <form class="plate sc aform" id="af" novalidate>
-  <div class="seg" role="tablist"><button type="button" role="tab" aria-selected="${su}" class="${su ? 'on' : ''}" data-act="amode" data-v="signup">Create account</button><button type="button" role="tab" aria-selected="${!su}" class="${su ? '' : 'on'}" data-act="amode" data-v="login">Log in</button></div>
-  ${su ? `<label for="an">Display name</label><input id="an" class="namein" maxlength="20" autocomplete="nickname" placeholder="Shown on your profile and in Battle">` : ''}
-  <label for="ae">Email</label><input id="ae" class="namein" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
-  <label for="ap">Password</label><input id="ap" class="namein" type="password" autocomplete="${su ? 'new-password' : 'current-password'}" placeholder="${su ? 'At least 6 characters' : ''}">
+  main.innerHTML = `<div class="auth"><div class="ahero">${LOGO()}</div>
+  <form class="plate aform" id="af" novalidate>
+  <div class="seg" role="tablist"><button type="button" role="tab" aria-selected="${su}" class="${su ? 'on' : ''}" data-act="amode" data-v="signup">Sign up</button><button type="button" role="tab" aria-selected="${!su}" class="${su ? '' : 'on'}" data-act="amode" data-v="login">Log in</button></div>
+  ${su ? `<label for="an">Display name</label><input id="an" class="namein" maxlength="20" autocomplete="nickname">` : ''}
+  <label for="ae">Email</label><input id="ae" class="namein" type="email" autocomplete="email" inputmode="email">
+  <label for="ap">Password</label><input id="ap" class="namein" type="password" autocomplete="${su ? 'new-password' : 'current-password'}" placeholder="${su ? '6+ characters' : ''}">
   <div class="aerr" role="alert"></div>
   <button class="btn wide" type="submit">${su ? 'Create account' : 'Log in'}</button>
   ${!su && FB ? '<button type="button" class="lnk" data-act="forgot" style="display:block;margin:6px auto 0">Forgot password?</button>' : ''}
-  </form><p class="mut sm" style="text-align:center;margin-top:14px">${FB ? 'Your progress is saved to your account and follows you to any device.' : 'Accounts here are saved in this browser on this device.'}</p></div>`;
+  </form></div>`;
   const f = $('#af');
   f.onsubmit = async e => {
     e.preventDefault();
@@ -385,7 +386,7 @@ V.auth = () => {
     if (su && !n) return fail('Pick a display name.');
     if (!/^\S+@\S+\.\S+$/.test(em)) return fail('Enter a valid email.');
     if (pw.length < 6) return fail('Password needs at least 6 characters.');
-    er.textContent = ''; bt.disabled = true; bt.textContent = 'One sec…';
+    er.textContent = ''; bt.disabled = true; bt.textContent = su ? 'Creating account…' : 'Logging in…';
     try {
       if (su) { signingUp = true; await AUTH.signup(n.slice(0, 20), em, pw); signingUp = false; toast('Welcome, ' + n + '!'); go({ v: 'home', tab: 'home' }); }
       else { await AUTH.login(em, pw); if (!FB) go({ v: 'home', tab: 'home' }); }
@@ -394,13 +395,14 @@ V.auth = () => {
   (su ? $('#an') : $('#ae')).focus({ preventScroll: true });
 };
 V.me = () => {
-  header('Your account', 'tab-home');
+  header('Account', 'tab-home');
   const l = lvl(S.xp), t = tier(S.elo);
-  main.innerHTML = `<div class="phead"><div class="av big">${esc(ME.name[0].toUpperCase())}</div><div><h2 style="margin:0">${esc(ME.name)}</h2><div class="mut">${esc(ME.email)}</div><span class="pill" style="margin-top:6px">${ME.mode === 'cloud' ? 'Synced to your account' : 'Saved on this device'}</span></div></div>
-  <div class="stats"><div class="stat"><b>${l.n}</b><span>level · ${S.xp} XP</span></div><div class="stat"><b>${S.elo}</b><span>${t[0]}</span></div><div class="stat"><b>${S.exams.length}</b><span>mock exams</span></div><div class="stat"><b>${S.streak}</b><span>day streak</span></div></div>
+  main.innerHTML = `<div class="phead"><div class="av big">${esc(ME.name[0].toUpperCase())}</div><div><h2 style="margin:0">${esc(ME.name)}</h2><div class="mut">${esc(ME.email)}</div><span class="pill" style="margin-top:6px">${ME.mode === 'cloud' ? 'Synced' : 'Saved on this device'}</span></div></div>
+  <div class="stats"><div class="stat"><b>${l.n}</b><span>Level · ${fmt(S.xp)} XP</span></div><div class="stat"><b>${S.elo}</b><span>${t[0]}</span></div><div class="stat"><b>${S.exams.length}</b><span>Mock exams</span></div><div class="stat"><b>${S.streak}</b><span>Day streak</span></div></div>
   <h3>Display name</h3><div class="row"><input id="rn" class="namein grow" maxlength="20" value="${esc(ME.name)}" aria-label="Display name"><button class="btn dk" data-act="rename">Save</button></div>
-  <h3>Theme colour</h3>${themeBar()}
-  <div class="nav" style="margin-top:26px"><button class="btn gh" data-act="logout">Log out</button><button class="btn gh" style="color:var(--red)" data-act="wipe">${WIPE ? 'Tap again to confirm' : 'Reset progress'}</button></div>`;
+  <h3>Theme</h3>${themeBar()}
+  <div class="nav" style="margin-top:26px"><button class="btn gh" data-act="logout">Log out</button><button class="btn gh" style="color:var(--red)" data-act="wipe">${WIPE ? 'Tap again to confirm' : 'Reset progress'}</button></div>
+  <p class="mut sm" style="margin-top:22px">Based on CSA B149.1 and B149.2 and TSSA practice. Confirm figures against the code edition used on your exam.</p>`;
 };
 async function boot() {
   applyTheme(); BOOTERR = ''; go({ v: 'boot', tab: 'home' });
@@ -422,24 +424,22 @@ async function boot() {
 }
 /* home */
 V.home = () => {
-  header('Blue Flame G2');
+  header('GasPass', '', true);
   const rd = ready(), nu = nextUnit(), done = UNITS.filter(u => (S.best[u.id] || 0) >= 75).length;
   const best = S.exams.length ? Math.max(...S.exams.map(e => e.pct)) + '%' : '—';
   const missN = Object.keys(S.miss).length;
   const weak = UNITS.slice().sort((a, b) => (S.best[a.id] || 0) - (S.best[b.id] || 0)).slice(0, 3);
-  main.innerHTML = `<section class="band"><div class="tpick"><span>Colour</span>${themeBar()}</div><div><h2>${S.name ? 'Hey ' + esc(S.name) + ', let’s get you licensed' : 'Get your G2. Pass it the first time.'}</h2>
-  <p>Your gauge blends lesson quiz scores, mock exams and flashcards. TSSA needs 75 % to pass, so push the needle into the green.</p>
-  ${nu ? `<button class="btn" data-act="unit" data-v="${nu.id}">Continue: Unit ${nu.n}, ${esc(nu.t)} →</button>` : `<button class="btn" data-act="tab" data-v="exam">Every unit passed. Take a full mock →</button>`}</div>${gauge(rd)}</section>
-  <div class="stats"><div class="stat"><b>${S.streak}</b><span>day streak</span></div><div class="stat"><b>${done}/${UNITS.length}</b><span>units passed</span></div><div class="stat"><b>${Object.keys(S.known).length}</b><span>cards known</span></div><div class="stat"><b>${best}</b><span>best mock</span></div></div>
-  <h3>Study modes</h3><div class="modes">
-  <button class="mode m-l" data-act="tab" data-v="learn">${ICON.learn}<b>Lessons</b><span>11 units, drawn diagrams, a quiz after each</span></button>
-  <button class="mode m-c" data-act="tab" data-v="cards">${ICON.cards}<b>Flashcards</b><span>Swipe through ${CARDS.length} must-know facts</span></button>
-  <button class="mode m-b" data-act="tab" data-v="battle">${ICON.battle}<b>Battle</b><span>Race a rival tech: Easy, Medium or Hard</span></button>
-  <button class="mode m-e" data-act="tab" data-v="exam">${ICON.exam}<b>Mock exam</b><span>Timed, scored at TSSA’s 75 % pass mark</span></button>
-  ${missN ? `<button class="mode m-wide" style="background:#16181B;--msh:#000" data-act="fix">${ICON.fix}<b>Fix my mistakes</b><span>${missN} question${missN > 1 ? 's' : ''} you got wrong, back for another try</span></button>` : ''}</div>
-  <h3>Weakest units</h3>${weak.map(unitRow).join('')}
-
-  <p class="mut sm" style="margin-top:18px">${ME && ME.mode === 'cloud' ? 'Your progress syncs to your account.' : 'Your progress is saved to your account on this device.'} Content follows CSA B149.1/B149.2 and Ontario TSSA practice; check numbers against the code edition your exam uses.</p>`;
+  main.innerHTML = `<section class="band"><div class="tpick">${themeBar()}</div><div><h2>${S.name ? 'Hi, ' + esc(S.name) : 'Welcome'}</h2>
+  <p>75% to pass. Get the needle into the green.</p>
+  ${nu ? `<button class="btn" data-act="unit" data-v="${nu.id}">Continue Unit ${nu.n} →</button>` : `<button class="btn" data-act="tab" data-v="exam">Take a full mock →</button>`}</div>${gauge(rd)}</section>
+  <div class="stats"><div class="stat"><b>${S.streak}</b><span>Day streak</span></div><div class="stat"><b>${done}/${UNITS.length}</b><span>Units passed</span></div><div class="stat"><b>${Object.keys(S.known).length}</b><span>Cards known</span></div><div class="stat"><b>${best}</b><span>Best mock</span></div></div>
+  <h3>Study</h3><div class="modes">
+  <button class="mode m-l" data-act="tab" data-v="learn">${ICON.learn}<b>Lessons</b><span>${UNITS.length} units</span></button>
+  <button class="mode m-c" data-act="tab" data-v="cards">${ICON.cards}<b>Flashcards</b><span>${CARDS.length} cards</span></button>
+  <button class="mode m-b" data-act="tab" data-v="battle">${ICON.battle}<b>Battle</b><span>Easy · Medium · Hard</span></button>
+  <button class="mode m-e" data-act="tab" data-v="exam">${ICON.exam}<b>Mock exam</b><span>Timed · 75% to pass</span></button>
+  ${missN ? `<button class="mode m-wide" style="background:#16181B;--msh:#000" data-act="fix">${ICON.fix}<b>Review mistakes</b><span>${missN} to retry</span></button>` : ''}</div>
+  <h3>Weakest units</h3>${weak.map(unitRow).join('')}`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const n = $('#needle'); if (n) n.style.transform = `rotate(${rd * 1.8}deg)`; }));
 };
 function unitRow(u) {
@@ -449,17 +449,17 @@ function unitRow(u) {
 /* learn */
 V.learn = () => {
   header('Lessons');
-  main.innerHTML = `<h2>11 units, built around the G2 exam</h2><p class="mut">Read each page, study the drawing, then take the unit quiz. Score 75 % or more to pass the unit, the same mark you need from TSSA.</p>${UNITS.map(unitRow).join('')}`;
+  main.innerHTML = `<p class="mut sm" style="font-weight:600">Score 75% on a unit quiz to pass it.</p>${UNITS.map(unitRow).join('')}`;
 };
 V.unit = () => {
   const u = U[R.u]; header('Unit ' + u.n, 'tab-learn');
   const b = S.best[u.id];
   main.innerHTML = `<div class="lhead"><span class="un" style="--uc:${u.c};width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:800 28px var(--disp);color:#fff;background:${u.c}">${u.n}</span><div><h2 style="margin:0">${esc(u.t)}</h2><div class="mut">${esc(u.s)}</div></div></div>
-  <div class="plate sc" style="--uc:${u.c}"><div class="row"><div class="grow"><b style="font:700 20px var(--disp)">${b != null ? 'Best quiz: ' + b + '%' : 'Not attempted yet'}</b><div class="stars" style="justify-content:flex-start;margin:4px 0 0">${[0, 1, 2].map(i => star(b != null && i < starsFor(b))).join('')}</div></div></div>
+  <div class="plate sc" style="--uc:${u.c}"><div class="row"><div class="grow"><b style="font:700 20px var(--disp)">${b != null ? 'Best score ' + b + '%' : 'Not started'}</b><div class="stars" style="justify-content:flex-start;margin:4px 0 0">${[0, 1, 2].map(i => star(b != null && i < starsFor(b))).join('')}</div></div></div>
   <div class="nav"><button class="btn bl" data-act="les" data-v="0">Start lesson</button><button class="btn" data-act="uquiz" data-v="${u.id}">Unit quiz</button></div></div>
-  <h3>Pages</h3>${u.pages.map((p, i) => `<button class="unit" data-act="les" data-v="${i}" style="--uc:${u.c};grid-template-columns:36px minmax(0,1fr) auto"><span class="un" style="width:36px;height:36px;font-size:18px;${S.read[u.id + ':' + i] ? '' : 'background:var(--sunk);color:var(--ink2)'}">${S.read[u.id + ':' + i] ? '✓' : i + 1}</span><span><b>${esc(p.h)}</b><small>${p.fig ? 'Includes a diagram' : 'Reading + key facts'}</small></span><span class="ustat">›</span></button>`).join('')}
-  <button class="unit" data-act="ucards" data-v="${u.id}" style="--uc:#16181B;grid-template-columns:36px minmax(0,1fr) auto"><span class="un" style="width:36px;height:36px;font-size:16px">FC</span><span><b>Flashcards for this unit</b><small>${CARDS.filter(c => c.u === u.id).length} cards</small></span><span class="ustat">›</span></button>
-  <h3>Watch</h3><p class="mut sm">Video searches picked for this unit open on YouTube. Look for videos from Canadian trade schools, and check anything US-based against B149.1.</p>
+  <h3>Pages</h3>${u.pages.map((p, i) => `<button class="unit" data-act="les" data-v="${i}" style="--uc:${u.c};grid-template-columns:36px minmax(0,1fr) auto"><span class="un" style="width:36px;height:36px;font-size:18px;${S.read[u.id + ':' + i] ? '' : 'background:var(--sunk);color:var(--ink2)'}">${S.read[u.id + ':' + i] ? '✓' : i + 1}</span><span><b>${esc(p.h)}</b><small>${p.fig ? 'Diagram' : 'Reading'}</small></span><span class="ustat">›</span></button>`).join('')}
+  <button class="unit" data-act="ucards" data-v="${u.id}" style="--uc:#16181B;grid-template-columns:36px minmax(0,1fr) auto"><span class="un" style="width:36px;height:36px;font-size:16px">FC</span><span><b>Unit flashcards</b><small>${CARDS.filter(c => c.u === u.id).length} cards</small></span><span class="ustat">›</span></button>
+  <h3>Videos</h3><p class="mut sm">Opens on YouTube. Check US content against B149.1.</p>
   <div class="vids">${u.vids.map(v => `<a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v)}" target="_blank" rel="noopener"><i><svg width="14" height="14" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></i><span>${esc(v)}<small>YouTube search</small></span></a>`).join('')}</div>`;
 };
 V.lesson = () => {
@@ -467,10 +467,10 @@ V.lesson = () => {
   S.read[u.id + ':' + i] = 1; save(); touch();
   const last = i === u.pages.length - 1;
   main.innerHTML = `<div class="steps" style="--uc:${u.c}">${u.pages.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
-  <div class="mut sm" style="font-weight:700">Unit ${u.n} · page ${i + 1} of ${u.pages.length}</div><h2>${esc(p.h)}</h2>
+  <div class="mut sm" style="font-weight:600">Unit ${u.n} · Page ${i + 1} of ${u.pages.length}</div><h2>${esc(p.h)}</h2>
   <div class="page">${p.p}</div>${p.fig ? `<div class="fig">${FIG[p.fig]()}</div>` : ''}
-  <h3 style="margin-top:18px">Remember for the exam</h3><ul class="keys">${p.k.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
-  <div class="nav">${i > 0 ? `<button class="btn gh" data-act="les" data-v="${i - 1}">← Back</button>` : ''}${last ? `<button class="btn" data-act="uquiz" data-v="${u.id}">Take the unit quiz →</button>` : `<button class="btn bl" data-act="les" data-v="${i + 1}">Next page →</button>`}</div>`;
+  <h3 style="margin-top:18px">Key points</h3><ul class="keys">${p.k.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
+  <div class="nav">${i > 0 ? `<button class="btn gh" data-act="les" data-v="${i - 1}">← Back</button>` : ''}${last ? `<button class="btn" data-act="uquiz" data-v="${u.id}">Unit quiz →</button>` : `<button class="btn bl" data-act="les" data-v="${i + 1}">Next page →</button>`}</div>`;
 };
 /* quiz */
 function startQuiz(list, title, mode, u) { Z = { list: list.map(prep), i: 0, pick: null, score: 0, wrong: [], title, mode, u }; go({ v: 'quiz', tab: R.tab }); }
@@ -480,8 +480,8 @@ V.quiz = () => {
   main.innerHTML = `<div class="steps">${Z.list.map((_, k) => `<i class="${k < Z.i || (k === Z.i && answered) ? 'on' : ''}"></i>`).join('')}</div>
   <div class="qtop"><span>Question <b>${Z.i + 1}</b> of ${Z.list.length}</span><span><span class="pill">Unit ${U[q.u].n}</span> <span class="pill d${q.d}">${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></span></div>
   <div class="qtext">${esc(q.q)}</div>${optsHTML(q, k => answered ? (k === q.ans ? 'ok' : k === Z.pick ? 'no' : '') : '')}
-  ${answered ? `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? rnd(['Correct!', 'Nailed it.', 'That’s right.']) : 'Not quite.'}</b>${ok ? '' : 'Answer: ' + esc(q.opts[q.ans]) + '. '}${esc(q.e)}</div>
-  <div class="nav"><button class="btn ${Z.i === Z.list.length - 1 ? '' : 'bl'}" data-act="qnext">${Z.i === Z.list.length - 1 ? 'See results' : 'Next question →'}</button></div>` : ''}`;
+  ${answered ? `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Correct' : 'Incorrect'}</b>${ok ? '' : 'Answer: ' + esc(q.opts[q.ans]) + '. '}${esc(q.e)}</div>
+  <div class="nav"><button class="btn ${Z.i === Z.list.length - 1 ? '' : 'bl'}" data-act="qnext">${Z.i === Z.list.length - 1 ? 'See results' : 'Next →'}</button></div>` : ''}`;
   if (answered) main.querySelector('.opts').classList.add('locked');
 };
 function quizPick(k) {
@@ -494,9 +494,9 @@ V.qres = () => {
   const n = Z.list.length, pct = Math.round(Z.score / n * 100), pass = pct >= 75, st = starsFor(pct);
   header('Results', Z.mode === 'unit' ? 'unit-back' : 'tab-home');
   main.innerHTML = `<div class="result">${mascot(pass ? 'bob' : '')}<div class="big">${pct}%</div><div class="stars">${[0, 1, 2].map(i => star(i < st)).join('')}</div>
-  <h2 style="margin:4px 0">${pass ? 'Unit passed' : pct >= 50 ? 'Close. Go again.' : 'Let’s review this one'}</h2><p class="mut">${Z.score} of ${n} correct · ${pass ? 'above' : 'below'} the 75 % pass mark · +${Z.xp} XP</p></div>
-  <div class="nav"><button class="btn gh" data-act="retry">Retry</button>${Z.mode === 'unit' ? (pass && UNITS[UNITS.indexOf(U[Z.u]) + 1] ? `<button class="btn" data-act="unit" data-v="${UNITS[UNITS.indexOf(U[Z.u]) + 1].id}">Next unit →</button>` : `<button class="btn bl" data-act="les" data-v="0">Reread the lesson</button>`) : `<button class="btn" data-act="tab" data-v="home">Done</button>`}</div>
-  ${Z.wrong.length ? `<h3>Review what you missed</h3>${Z.wrong.map(q => `<div class="rv"><div class="qtext">${esc(q.q)}</div><div class="a ok">✓ ${esc(q.opts[q.ans])}</div><div class="mut sm">${esc(q.e)}</div></div>`).join('')}` : ''}`;
+  <h2 style="margin:4px 0">${pass ? 'Passed' : pct >= 50 ? 'Almost there' : 'Keep studying'}</h2><p class="mut">${Z.score} of ${n} correct · +${Z.xp} XP</p></div>
+  <div class="nav"><button class="btn gh" data-act="retry">Retry</button>${Z.mode === 'unit' ? (pass && UNITS[UNITS.indexOf(U[Z.u]) + 1] ? `<button class="btn" data-act="unit" data-v="${UNITS[UNITS.indexOf(U[Z.u]) + 1].id}">Next unit →</button>` : `<button class="btn bl" data-act="les" data-v="0">Review lesson</button>`) : `<button class="btn" data-act="tab" data-v="home">Done</button>`}</div>
+  ${Z.wrong.length ? `<h3>Missed questions</h3>${Z.wrong.map(q => `<div class="rv"><div class="qtext">${esc(q.q)}</div><div class="a ok">✓ ${esc(q.opts[q.ans])}</div><div class="mut sm">${esc(q.e)}</div></div>`).join('')}` : ''}`;
 };
 function finishQuiz() {
   const pct = Math.round(Z.score / Z.list.length * 100);
@@ -515,11 +515,11 @@ V.cards = () => {
   if (!FC) newDeck('all');
   const c = FC.list[FC.i], nx = FC.list[FC.i + 1], filters = [['all', 'All'], ['learn', 'Still learning']].concat(UNITS.map(u => [u.id, 'U' + u.n + ' ' + u.t.split(' ')[0].replace(',', '')]));
   const chips = `<div class="chips">${filters.map(f => `<button class="chip ${FC.f === f[0] ? 'on' : ''}" data-act="deck" data-v="${f[0]}">${esc(f[1])}</button>`).join('')}</div>`;
-  if (!c) { main.innerHTML = chips + `<div class="empty">${mascot('bob')}<h2>${FC.list.length ? 'Deck finished' : 'Nothing here yet'}</h2><p>${FC.list.length ? `You marked <b>${FC.got}</b> as known and <b>${FC.again}</b> to see again.` : 'You know every card in this filter. Nice work.'}</p><div class="nav"><button class="btn" data-act="deck" data-v="${FC.f}">Shuffle and go again</button><button class="btn gh" data-act="deck" data-v="learn">Still learning only</button></div></div>`; return; }
+  if (!c) { main.innerHTML = chips + `<div class="empty">${mascot('bob')}<h2>${FC.list.length ? 'Deck complete' : 'All caught up'}</h2><p>${FC.list.length ? `<b>${FC.got}</b> known · <b>${FC.again}</b> to review` : 'You know every card here.'}</p><div class="nav"><button class="btn" data-act="deck" data-v="${FC.f}">Shuffle again</button><button class="btn gh" data-act="deck" data-v="learn">Still learning</button></div></div>`; return; }
   const u = U[c.u];
-  main.innerHTML = chips + `<div class="fcnum"><span>Card ${FC.i + 1} of ${FC.list.length}</span><span>${Object.keys(S.known).length} known overall</span></div>
+  main.innerHTML = chips + `<div class="fcnum"><span>${FC.i + 1} / ${FC.list.length}</span><span>${Object.keys(S.known).length} known</span></div>
   <div class="deck" id="deck">${nx ? `<div class="fc under"><div class="fu"><span>Unit ${U[nx.u].n}</span></div><div class="ft">${esc(nx.f)}</div></div>` : ''}
-  <div class="fc ${FC.side ? 'flipped' : ''}" id="fc" tabindex="0" aria-label="Flashcard. Tap to flip."><div class="fu"><span>Unit ${u.n} · ${esc(u.t)}</span><span>${FC.side ? 'Answer' : 'Prompt'}</span></div><div class="ft">${esc(FC.side ? c.b : c.f)}</div><div class="fh">${FC.side ? 'Swipe right if you knew it, left to see it again' : 'Tap to flip'}</div><span class="stamp s-ok">GOT IT</span><span class="stamp s-no">AGAIN</span></div></div>
+  <div class="fc ${FC.side ? 'flipped' : ''}" id="fc" tabindex="0" aria-label="Flashcard. Tap to flip."><div class="fu"><span>Unit ${u.n} · ${esc(u.t)}</span><span>${FC.side ? 'Answer' : 'Question'}</span></div><div class="ft">${esc(FC.side ? c.b : c.f)}</div><div class="fh">${FC.side ? 'Swipe right: got it · Left: again' : 'Tap to flip'}</div><span class="stamp s-ok">GOT IT</span><span class="stamp s-no">AGAIN</span></div></div>
   <div class="fcbtns"><button class="btn gh" data-act="fcno" style="color:var(--red)">← Again</button><button class="btn dk" data-act="flip">Flip</button><button class="btn gh" data-act="fcyes" style="color:var(--grn)">Got it →</button></div>`;
   bindSwipe();
 };
@@ -544,17 +544,17 @@ function bindSwipe() {
 }
 /* battle */
 const DIFF = {
-  e: { n: 'Easy', c: '#12924A', t: 20, acc: .55, sp: [.45, .95], elo: 900, bots: ['Jordan', 'Ava', 'Sam', 'Noah'], role: 'G3 student', d: 'Recall questions, 20 seconds each, against G3 students.' },
-  m: { n: 'Medium', c: '#E0A800', t: 16, acc: .7, sp: [.35, .85], elo: 1150, bots: ['Priya', 'Marco', 'Leah', 'Dev'], role: 'G2 technician', d: 'Mixed recall and application, 16 seconds each, against G2 techs.' },
-  h: { n: 'Hard', c: '#E23B2E', t: 13, acc: .85, sp: [.22, .7], elo: 1400, bots: ['Big Frank', 'Rosa', 'Tomás', 'Grace'], role: 'G1 veteran', d: 'Code numbers and calculations, 13 seconds each, against G1 veterans.' }
+  e: { n: 'Easy', c: '#12924A', t: 20, acc: .55, sp: [.45, .95], elo: 900, bots: ['Jordan', 'Ava', 'Sam', 'Noah'], role: 'G3 student', d: '20 s per question · Recall' },
+  m: { n: 'Medium', c: '#E0A800', t: 16, acc: .7, sp: [.35, .85], elo: 1150, bots: ['Priya', 'Marco', 'Leah', 'Dev'], role: 'G2 technician', d: '16 s per question · Mixed' },
+  h: { n: 'Hard', c: '#E23B2E', t: 13, acc: .85, sp: [.22, .7], elo: 1400, bots: ['Big Frank', 'Rosa', 'Tomás', 'Grace'], role: 'G1 veteran', d: '13 s per question · Code and calculations' }
 };
 const TAUNT = { lock: ['Locked in.', 'Got it.', 'Easy one.', 'Hmm… this one.', 'Done.'], miss: ['Oops.', 'Ugh, misread it.', 'Wait, what?'], beat: ['Too slow!', 'Check B149.1 again.', 'Point to me.'] };
 V.battle = () => {
   header('Battle'); const t = tier(S.elo);
-  main.innerHTML = `<div class="rank"><div class="av" style="--avc:${t[1]}">${esc((S.name || 'You')[0].toUpperCase())}</div><div><b>${t[0]}</b><small>${S.w} W · ${S.l} L · ${S.dr} D</small></div><div class="elo"><b>${S.elo}</b><small>rating</small></div></div>
-  <h2>Pick your difficulty</h2><p class="mut">Ten questions against a rival tech. Correct answers score 100 points plus up to 50 for speed. You get one 50/50 and one +5 seconds per match.</p>
+  main.innerHTML = `<div class="rank"><div class="av" style="--avc:${t[1]}">${esc((S.name || 'You')[0].toUpperCase())}</div><div><b>${t[0]}</b><small>${S.w} W · ${S.l} L · ${S.dr} D</small></div><div class="elo"><b>${S.elo}</b><small>Rating</small></div></div>
+  <h3>Difficulty</h3>
   <div class="diffs">${Object.entries(DIFF).map(([k, d]) => `<button class="diff" data-act="bgo" data-v="${k}"><span class="dic" style="background:${d.c}">${d.n[0]}</span><span><b>${d.n}</b><small>${d.d}</small></span><em>~${d.elo}</em></button>`).join('')}</div>
-  ${S.bh.length ? `<h3>Recent matches</h3>${S.bh.slice(-5).reverse().map(m => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line);font-weight:600"><span class="pill ${m.r === 'W' ? 'd1' : m.r === 'L' ? 'd3' : ''}">${m.r === 'W' ? 'Win' : m.r === 'L' ? 'Loss' : 'Draw'}</span><span class="grow">${esc(m.o)} · ${DIFF[m.d].n}</span><span>${m.me}–${m.op}</span><span class="${m.de >= 0 ? '' : 'mut'}" style="width:44px;text-align:right">${m.de >= 0 ? '+' : ''}${m.de}</span></div>`).join('')}` : ''}`;
+  ${S.bh.length ? `<h3>Recent</h3>${S.bh.slice(-5).reverse().map(m => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line);font-weight:600"><span class="pill ${m.r === 'W' ? 'd1' : m.r === 'L' ? 'd3' : ''}">${m.r === 'W' ? 'Win' : m.r === 'L' ? 'Loss' : 'Draw'}</span><span class="grow">${esc(m.o)} · ${DIFF[m.d].n}</span><span>${m.me}–${m.op}</span><span class="${m.de >= 0 ? '' : 'mut'}" style="width:44px;text-align:right">${m.de >= 0 ? '+' : ''}${m.de}</span></div>`).join('')}` : ''}`;
 };
 function battleStart(dk) {
   const d = DIFF[dk]; let pool;
@@ -567,7 +567,7 @@ function battleStart(dk) {
 }
 V.bfind = () => {
   header('Battle');
-  main.innerHTML = `<div class="find"><div class="radar"><i></i><i></i><i></i>${mascot()}</div><h2>Finding a ${BT.d.role}…</h2><p class="mut">${BT.d.n} · 10 questions · ${BT.d.t} s each</p></div>`;
+  main.innerHTML = `<div class="find"><div class="radar"><i></i><i></i><i></i>${mascot()}</div><h2>Finding an opponent…</h2><p class="mut">${BT.d.n} · 10 questions</p></div>`;
   later(() => go({ v: 'bvs', tab: 'battle' }), 1600);
 };
 V.bvs = () => {
@@ -591,9 +591,9 @@ function drawBattle() {
   const q = BT.q, me = esc(S.name || 'You'), t = tier(S.elo), rev = BT.done;
   const cls = k => rev ? (k === q.ans ? 'ok' : k === BT.my ? 'no' : '') : (k === BT.my ? 'pick' : BT.gone.includes(k) ? 'gone' : '');
   main.innerHTML = `<div class="hud"><div class="hp"><div class="av" style="--avc:${t[1]};width:40px;height:40px;font-size:16px">${me[0].toUpperCase()}</div><div><b>${me}</b><span class="sc">${BT.me}</span></div></div><div class="vs">VS</div><div class="hp r"><div class="av" style="--avc:${BT.bot.c};width:40px;height:40px;font-size:16px">${esc(BT.bot.name[0])}</div><div><b>${esc(BT.bot.name)}</b><span class="sc">${BT.op}</span></div>${BT.bub ? `<span class="bub">${esc(BT.bub)}</span>` : ''}</div></div>
-  <div class="tbar" id="tb"><i style="width:100%"></i></div><div class="bstat"><span id="bs1">${rev ? '' : BT.my != null ? 'Locked in' : 'Your answer?'}</span><span id="bs2">${BT.opPick != null ? esc(BT.bot.name) + ' locked in' : esc(BT.bot.name) + ' is thinking…'}</span></div>
+  <div class="tbar" id="tb"><i style="width:100%"></i></div><div class="bstat"><span id="bs1">${rev ? '' : BT.my != null ? 'Locked in' : ''}</span><span id="bs2">${BT.opPick != null ? esc(BT.bot.name) + ' locked in' : esc(BT.bot.name) + ' is thinking…'}</span></div>
   <div class="qtop" style="margin-top:8px"><span><span class="pill d${q.d}">${['', 'Easy', 'Medium', 'Hard'][q.d]}</span></span><span>${esc(U[q.u].t)}</span></div><div class="qtext">${esc(q.q)}</div>${optsHTML(q, cls)}
-  ${rev ? `<div class="fb ${BT.my === q.ans ? 'ok' : 'no'}"><b>${BT.my === q.ans ? '+' + BT.gain + ' for you' : BT.my == null ? 'Time’s up' : 'Wrong answer'}${BT.opPick === q.ans ? ' · +' + BT.ogain + ' for ' + esc(BT.bot.name) : ' · ' + esc(BT.bot.name) + ' missed'}</b>${esc(q.e)}</div><div class="nav"><button class="btn ${BT.i === 9 ? '' : 'bl'}" data-act="bnext">${BT.i === 9 ? 'Final score' : 'Next round →'}</button></div>`
+  ${rev ? `<div class="fb ${BT.my === q.ans ? 'ok' : 'no'}"><b>${BT.my === q.ans ? 'You +' + BT.gain : BT.my == null ? 'Time’s up' : 'Incorrect'}${BT.opPick === q.ans ? ' · ' + esc(BT.bot.name) + ' +' + BT.ogain : ' · ' + esc(BT.bot.name) + ' missed'}</b>${esc(q.e)}</div><div class="nav"><button class="btn ${BT.i === 9 ? '' : 'bl'}" data-act="bnext">${BT.i === 9 ? 'Final score' : 'Next →'}</button></div>`
     : `<div class="pups"><button class="btn gh" data-act="b50" ${BT.fifty && BT.my == null ? '' : 'disabled'}>50/50</button><button class="btn gh" data-act="bplus" ${BT.plus && BT.my == null ? '' : 'disabled'}>+5 seconds</button></div>`}`;
   if (rev || BT.my != null) main.querySelector('.opts').classList.add('locked');
 }
@@ -625,22 +625,20 @@ function battleEnd() {
 }
 V.bres = () => {
   header('Match result', 'tab-battle'); const r = BT.r;
-  main.innerHTML = `<div class="result">${mascot(r === 'W' ? 'bob' : '')}<h2 style="margin:6px 0 0;color:${r === 'W' ? 'var(--grn)' : r === 'L' ? 'var(--red)' : 'var(--ink)'}">${r === 'W' ? 'Victory!' : r === 'L' ? 'Defeat' : 'Draw'}</h2>
-  <div class="big">${BT.me}<span class="mut" style="font-size:.5em"> – ${BT.op}</span></div><p class="mut">You ${BT.mc}/10 correct · ${esc(BT.bot.name)} ${BT.oc}/10 · ${BT.d.n}</p>
-  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b style="color:${BT.de >= 0 ? 'var(--grn)' : 'var(--red)'}">${BT.de >= 0 ? '+' : ''}${BT.de}</b><span>rating → ${S.elo}</span></div><div class="stat"><b>+${BT.xp}</b><span>XP</span></div><div class="stat"><b>${tier(S.elo)[0]}</b><span>your rank</span></div></div></div>
+  main.innerHTML = `<div class="result">${mascot(r === 'W' ? 'bob' : '')}<h2 style="margin:6px 0 0;color:${r === 'W' ? 'var(--grn)' : r === 'L' ? 'var(--red)' : 'var(--ink)'}">${r === 'W' ? 'Victory' : r === 'L' ? 'Defeat' : 'Draw'}</h2>
+  <div class="big">${BT.me}<span class="mut" style="font-size:.5em"> – ${BT.op}</span></div><p class="mut">You ${BT.mc}/10 · ${esc(BT.bot.name)} ${BT.oc}/10 · ${BT.d.n}</p>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b style="color:${BT.de >= 0 ? 'var(--grn)' : 'var(--red)'}">${BT.de >= 0 ? '+' : ''}${BT.de}</b><span>Rating ${S.elo}</span></div><div class="stat"><b>+${BT.xp}</b><span>XP</span></div><div class="stat"><b>${tier(S.elo)[0]}</b><span>Rank</span></div></div></div>
   <div class="nav"><button class="btn gh" data-act="tab" data-v="battle">Change difficulty</button><button class="btn" data-act="bgo" data-v="${BT.dk}">Rematch</button></div>
   ${BT.wrong.length ? `<h3>Questions you missed</h3>${BT.wrong.map(q => `<div class="rv"><div class="qtext">${esc(q.q)}</div><div class="a ok">✓ ${esc(q.opts[q.ans])}</div><div class="mut sm">${esc(q.e)}</div></div>`).join('')}` : ''}`;
 };
 /* exam */
-const EXT = [[100, 210, 'Full mock exam', 'The full sitting: 100 questions across every unit'], [50, 105, 'Half mock', 'Same mix and scoring, half the length'], [20, 40, 'Quick check', 'A 20-question timed warm-up']];
+const EXT = [[100, 210, 'Full exam'], [50, 105, 'Half exam'], [20, 40, 'Quick check']];
 V.exam = () => {
   header('Mock exam');
-  main.innerHTML = `<h2>Practise under real exam conditions</h2>
-  <div class="plate sc"><b style="font:700 20px var(--disp)">How the real G2 exam works</b><dl class="rule"><dt>Format</dt><dd>Multiple choice, written through TSSA after your G2 training</dd><dt>Pass mark</dt><dd>75 % or higher</dd><dt>Time</dt><dd>Sittings run up to about 3½ hours</dd><dt>Content</dt><dd>Every G2 unit: codes, combustion, piping, controls, appliances and venting</dd><dt>Retakes</dt><dd>Allowed after a waiting period. Check current TSSA rules.</dd></dl>
-  <p class="mut sm" style="margin:0">TSSA doesn’t publish the exact question count, so the full mock uses 100 questions. As on the real exam, you get no feedback until you submit, you can flag questions and come back, and the score is right answers over total.</p></div>
-  <h3>Choose a mock</h3>${EXT.map((e, i) => `<button class="unit" data-act="exgo" data-v="${i}" style="--uc:#0C8F8F"><span class="un" style="font-size:20px">${e[0]}</span><span><b>${e[2]}</b><small>${e[3]} · ${Math.floor(e[1] / 60) ? Math.floor(e[1] / 60) + ' h ' : ''}${e[1] % 60} min</small></span><span class="ustat">›</span></button>`).join('')}
+  main.innerHTML = `${EXT.map((e, i) => `<button class="unit" data-act="exgo" data-v="${i}" style="--uc:#0C8F8F"><span class="un" style="font-size:18px">${e[0]}</span><span><b>${e[2]}</b><small>${e[0]} questions · ${Math.floor(e[1] / 60) ? Math.floor(e[1] / 60) + ' h ' : ''}${e[1] % 60 ? e[1] % 60 + ' min' : ''}</small></span><span class="ustat">›</span></button>`).join('')}
+  <h3>The real exam</h3><div class="plate"><dl class="rule" style="margin:0"><dt>Format</dt><dd>Multiple choice, through TSSA</dd><dt>Pass mark</dt><dd>75%</dd><dt>Time</dt><dd>Up to about 3½ hours</dd><dt>Content</dt><dd>All G2 units</dd><dt>Retakes</dt><dd>After a waiting period</dd></dl></div>
   ${S.exams.length ? `<h3>Your attempts</h3>${S.exams.slice(-8).reverse().map(e => `<div class="brow" style="padding:6px 0"><span>${esc(e.date)} · ${e.n} Q</span><span class="bar"><i style="width:${e.pct}%;background:${e.pct >= 75 ? 'var(--grn)' : 'var(--red)'}"></i></span><em>${e.pct}%</em></div>`).join('')}` : ''}
-  <h3>Exam-day tips</h3><ul class="keys"><li>Answer every question. A blank scores the same as a wrong answer.</li><li>Flag the slow ones and come back. Don’t spend 5 minutes on one question.</li><li>Calculation questions: write the formula first, then plug in the numbers.</li><li>Watch for “not”, “except” and “minimum” in the question.</li></ul>`;
+  <h3>Tips</h3><ul class="keys"><li>Answer every question. Blanks count as wrong.</li><li>Flag slow questions and come back to them.</li><li>For calculations, write the formula first.</li><li>Watch for “not”, “except” and “minimum”.</li></ul>`;
 };
 function examStart(i) {
   const [n, min] = EXT[i]; const g = Math.round(n * .08), bankN = n - g, tot = Q.length; let picked = [];
@@ -677,7 +675,7 @@ V.eres = () => {
   header('Exam result', 'tab-exam'); const pass = EX.pct >= 75;
   const rows = UNITS.filter(u => EX.by[u.id]).map(u => { const [a, b] = EX.by[u.id], p = Math.round(a / b * 100); return { u, a, b, p }; });
   const weak = rows.slice().sort((x, y) => x.p - y.p)[0];
-  main.innerHTML = `<div class="passbox ${pass ? 'pass' : 'fail'}"><div style="font:700 20px var(--disp)">${pass ? 'PASS' : 'NOT YET'}${EX.timeUp ? ' · time ran out' : ''}</div><div class="big">${EX.pct}%</div><div style="font-weight:600">${EX.c} of ${EX.n} correct · pass mark 75 % (${Math.ceil(EX.n * .75)} correct)</div></div>
+  main.innerHTML = `<div class="passbox ${pass ? 'pass' : 'fail'}"><div style="font:700 20px var(--disp)">${pass ? 'Pass' : 'Not yet'}${EX.timeUp ? ' · Time expired' : ''}</div><div class="big">${EX.pct}%</div><div style="font-weight:600">${EX.c} of ${EX.n} correct · ${Math.ceil(EX.n * .75)} needed to pass</div></div>
   <h3 style="margin-top:4px">Score by unit</h3><div class="brk">${rows.map(r => `<div class="brow"><span>${r.u.n}. ${esc(r.u.t)}</span><span class="bar"><i style="width:${r.p}%;background:${r.p >= 75 ? 'var(--grn)' : r.p >= 50 ? '#F29A1F' : 'var(--red)'}"></i></span><em>${r.a}/${r.b}</em></div>`).join('')}</div>
   <div class="nav"><button class="btn gh" data-act="exrev">Review answers</button>${weak && weak.p < 100 ? `<button class="btn bl" data-act="unit" data-v="${weak.u.id}">Study Unit ${weak.u.n}</button>` : ''}</div><div class="nav" style="margin-top:8px"><button class="btn" data-act="tab" data-v="exam">New mock exam</button></div>`;
 };
@@ -706,7 +704,7 @@ const A = {
   theme: v => { S.theme = v; applyTheme(); save(); document.querySelectorAll('.sw').forEach(s => { const on = s.dataset.v === v; s.classList.toggle('on', on); s.setAttribute('aria-checked', on); }); },
   amode: v => { AM = v; V.auth(); anim('t'); },
   forgot: async () => { const em = $('#ae').value.trim(), er = $('.aerr'); if (!em) { er.textContent = 'Type your email above first.'; return; } try { await FB.auth.sendPasswordResetEmail(em); er.textContent = 'Reset link sent. Check your inbox.'; } catch (x) { er.textContent = authMsg(x); } },
-  rename: async () => { const v = ($('#rn').value || '').trim().slice(0, 20); if (!v) return toast('Display name canâ€™t be empty.'); try { await AUTH.rename(v); toast('Name updated'); V.me(); } catch (x) { toast(authMsg(x)); } },
+  rename: async () => { const v = ($('#rn').value || '').trim().slice(0, 20); if (!v) return toast('Display name can’t be empty.'); try { await AUTH.rename(v); toast('Name updated'); V.me(); } catch (x) { toast(authMsg(x)); } },
   logout: async () => { await AUTH.logout(); AM = 'login'; FC = null; DIR = 'b'; go({ v: 'auth', tab: 'home' }); },
   wipe: () => { if (!WIPE) { WIPE = true; V.me(); return; } const th = S.theme; S = Object.assign({}, DEF, { name: ME.name, theme: th }); save(); WIPE = false; toast('Progress reset'); go({ v: 'home', tab: 'home' }); },
   'retry-boot': () => boot(),

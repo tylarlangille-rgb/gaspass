@@ -29,9 +29,9 @@ const UNITS = [
     k:["Natural gas SG ≈ 0.6 (rises)","Propane SG ≈ 1.52 (sinks)","Natural gas ≈ 1,000 Btu/ft³; propane ≈ 2,500 Btu/ft³","Propane boils at −42 °C","Propane liquid → vapour ≈ 1 : 270"] },
   { h:"The combustion triangle", fig:"triangle",
     p:`<p>Fire needs three things: <b>fuel</b>, <b>oxygen</b> (from air) and <b>heat</b> to reach ignition temperature. Take away one and the flame goes out.</p>
-       <p>It also needs the right mix. Gas only burns between its <b>limits of flammability</b>: about <b>4–16 %</b> gas in air for natural gas and <b>2.4–9.5 %</b> for propane. Too lean or too rich and it won't burn.</p>
+       <p>It also needs the right mix. Gas only burns between its <b>limits of flammability</b>: about <b>4–16%</b> gas in air for natural gas and <b>2.4–9.5%</b> for propane. Too lean or too rich and it won't burn.</p>
        <p>Complete combustion of 1 ft³ of natural gas takes about <b>10 ft³ of air</b>, and propane takes about <b>24 ft³</b>. The products are <b>carbon dioxide, water vapour</b> and the nitrogen that came in with the air. Without enough air you get <b>carbon monoxide</b>, soot and aldehydes.</p>`,
-    k:["Fuel + oxygen + heat","Natural gas burns at about 4–16 % in air; propane at 2.4–9.5 %","Air needed: natural gas ≈ 10 : 1, propane ≈ 24 : 1","Complete combustion → CO₂ + H₂O (+ N₂)","Not enough air → CO, soot, aldehydes"] },
+    k:["Fuel + oxygen + heat","Natural gas burns at about 4–16% in air; propane at 2.4–9.5%","Air needed: natural gas ≈ 10 : 1, propane ≈ 24 : 1","Complete combustion → CO₂ + H₂O (+ N₂)","Not enough air → CO, soot, aldehydes"] },
   { h:"Reading the flame", fig:"flames",
     p:`<p>In an atmospheric burner, <b>primary air</b> is pulled in through the air shutter and mixes with the gas <i>before</i> the burner ports. <b>Secondary air</b> reaches the flame from around it. A good natural gas flame is soft blue with a sharp inner cone.</p>
        <p><b>Yellow tipping</b> means too little primary air. <b>Lifting</b> flames leave the ports because there's too much primary air or the burner is over-fired. <b>Floating</b>, lazy flames that wander around the combustion chamber mean too little secondary air or a blocked vent. That's a hazard: shut the appliance down. <b>Flashback</b> happens when the mix leaves the ports slower than the flame burns.</p>
@@ -50,7 +50,7 @@ const UNITS = [
     p:`<p>A gauge reads <b>zero at atmospheric pressure</b>. Absolute pressure adds the atmosphere back in: <b>psia = psig + 14.7</b> (or kPa(a) = kPa(g) + 101.3).</p>
        <p><b>Boyle's law:</b> at a constant temperature, P₁V₁ = P₂V₂ using <i>absolute</i> pressure. Double the absolute pressure and the volume halves.</p>
        <p><b>Charles' law:</b> at a constant pressure, volume rises with absolute temperature. That's why vapour pressure in a propane tank climbs on a hot day.</p>
-       <p>Gas flow through an orifice goes up with the <b>square root of the pressure</b>. Doubling manifold pressure raises input by about 41 % (√2 ≈ 1.41), not 100 %.</p>`,
+       <p>Gas flow through an orifice goes up with the <b>square root of the pressure</b>. Doubling manifold pressure raises input by about 41% (√2 ≈ 1.41), not 100%.</p>`,
     k:["psia = psig + 14.7","Boyle: P₁V₁ = P₂V₂ (absolute pressures)","Input ∝ √(manifold pressure)","Doubling pressure → about 1.41 × the input"] },
   { h:"Clocking the meter", fig:"meter",
     p:`<p>To check an appliance's actual input, turn every <b>other</b> gas appliance off, run the one you're checking, and time one full turn of the meter's <b>test dial</b>.</p>
@@ -90,9 +90,9 @@ const UNITS = [
     k:["Diaphragm rupture → gas out of the vent","Indoor regulator vents go outdoors unless vent-limited","Protect vent outlets from weather and insects"] },
   { h:"Propane two-stage systems", fig:"propane",
     p:`<p>Tank pressure rises and falls with temperature. Around 125 psig is common on a warm day. A <b>first-stage</b> regulator at the tank cuts it to about <b>10 psig</b>. A <b>second-stage</b> regulator at the building cuts it to about <b>11 in. w.c.</b> for the appliances.</p>
-       <p>Cylinders and tanks are filled to no more than <b>80 % liquid</b>, which leaves vapour space for expansion. Small cylinders have an <b>overfill prevention device (OPD)</b>. The relief valve must sit in the <b>vapour space</b>, so cylinders stand upright. Keep propane cylinders <b>outdoors</b>, never inside a building, and remember the vapour is heavier than air.</p>
+       <p>Cylinders and tanks are filled to no more than <b>80% liquid</b>, which leaves vapour space for expansion. Small cylinders have an <b>overfill prevention device (OPD)</b>. The relief valve must sit in the <b>vapour space</b>, so cylinders stand upright. Keep propane cylinders <b>outdoors</b>, never inside a building, and remember the vapour is heavier than air.</p>
        <p>To convert an appliance from natural gas to propane, use the manufacturer's kit: <b>smaller orifices</b>, the regulator converted to the propane setting, and a new pilot orifice.</p>`,
-    k:["First stage ≈ 10 psig; second stage ≈ 11 in. w.c.","Fill to 80 % maximum","OPD prevents overfilling","Relief valve in the vapour space, so cylinders stand upright","Propane orifices are smaller than natural gas orifices"] }
+    k:["First stage ≈ 10 psig; second stage ≈ 11 in. w.c.","Fill to 80% maximum","OPD prevents overfilling","Relief valve in the vapour space, so cylinders stand upright","Propane orifices are smaller than natural gas orifices"] }
   ]},
 { id:"u6", n:6, t:"Burners, pilots & ignition", s:"Orifices, thermocouples, HSI, flame rods", c:"#E86A12",
   vids:["thermocouple thermopile explained gas valve millivolt","flame rectification flame sensor microamps furnace"],
@@ -103,9 +103,9 @@ const UNITS = [
     k:["Orifice + manifold pressure set the input","Gas speed draws in primary air","Propane orifices are smaller","Size orifices only to the manufacturer's specification"] },
   { h:"Standing pilots: thermocouples and thermopiles", fig:"thermocouple",
     p:`<p>A <b>thermocouple</b> is two different metals joined at a hot junction. When heated it produces a small DC voltage, about <b>25–30 mV</b> open circuit. That holds open the safety magnet in the gas valve. If the pilot goes out, the magnet lets go and gas shuts off.</p>
-       <p>With <b>100 % shut-off</b>, losing the pilot shuts off both the pilot and the main gas. A <b>thermopile</b> is many thermocouples in series and makes up to about <b>750 mV</b>, enough to run a millivolt gas valve with no outside power.</p>
+       <p>With <b>100% shut-off</b>, losing the pilot shuts off both the pilot and the main gas. A <b>thermopile</b> is many thermocouples in series and makes up to about <b>750 mV</b>, enough to run a millivolt gas valve with no outside power.</p>
        <p>The pilot flame should surround the top 10–13 mm (⅜–½ in.) of the thermocouple tip.</p>`,
-    k:["Thermocouple ≈ 25–30 mV DC","Thermopile up to ≈ 750 mV","Pilot out → safety magnet drops → gas off","100 % shut-off closes pilot and main gas"] },
+    k:["Thermocouple ≈ 25–30 mV DC","Thermopile up to ≈ 750 mV","Pilot out → safety magnet drops → gas off","100% shut-off closes pilot and main gas"] },
   { h:"Electronic ignition and flame proving", fig:"flamerect",
     p:`<p><b>Intermittent pilot (IPI):</b> a spark lights the pilot on every call for heat, and the pilot is proven before the main valve opens. <b>Direct spark (DSI):</b> the spark lights the main burner directly. <b>Hot surface (HSI):</b> a silicon carbide or silicon nitride element glows hot enough to light the gas. Don't touch it with bare fingers.</p>
        <p>Most modern controls prove the flame by <b>flame rectification</b>. The control puts AC on the flame rod, and because the burner's ground area is much bigger (at least <b>4 times</b> the rod area), the flame conducts mostly one way. The control reads that as a <b>DC microamp</b> signal.</p>
@@ -144,10 +144,10 @@ const UNITS = [
        <p><b>Sensible heat: Btu/h = 1.08 × CFM × ΔT (°F)</b>. Rearrange it to find airflow or rise. The filter sits on the <b>return</b> side, before the blower. Return air must never be drawn from a garage.</p>`,
     k:["ΔT must match the rating plate","High rise = low airflow","Btu/h = 1.08 × CFM × ΔT","Filter on the return side","No return air from a garage"] },
   { h:"Efficiency classes", fig:null,
-    p:`<p><b>Mid-efficiency</b> (about 80 % AFUE): an induced-draft fan, a <b>Category I</b> vent, and no condensing.</p>
-       <p><b>High-efficiency</b> (90 %+ AFUE): a secondary heat exchanger pulls out so much heat that flue gas condenses. These are <b>Category IV</b>, vented in plastic certified to <b>ULC-S636</b>. The condensate is <b>acidic</b>, so drain it properly, often through a neutralizer.</p>
+    p:`<p><b>Mid-efficiency</b> (about 80% AFUE): an induced-draft fan, a <b>Category I</b> vent, and no condensing.</p>
+       <p><b>High-efficiency</b> (90%+ AFUE): a secondary heat exchanger pulls out so much heat that flue gas condenses. These are <b>Category IV</b>, vented in plastic certified to <b>ULC-S636</b>. The condensate is <b>acidic</b>, so drain it properly, often through a neutralizer.</p>
        <p>A <b>cracked heat exchanger</b> can let flue products, including CO, into the supply air. Treat it as an immediate hazard. A downflow furnace sitting on a combustible floor needs its certified subbase.</p>`,
-    k:["Mid-efficiency ≈ 80 %, Category I","High-efficiency ≥ 90 %, Category IV, ULC-S636 vent","Condensate is acidic","Cracked heat exchanger = immediate hazard"] }
+    k:["Mid-efficiency ≈ 80%, Category I","High-efficiency ≥ 90%, Category IV, ULC-S636 vent","Condensate is acidic","Cracked heat exchanger = immediate hazard"] }
   ]},
 { id:"u9", n:9, t:"Venting & air supply", s:"Categories, draft hoods, clearances, spillage", c:"#334155",
   vids:["gas appliance vent categories I II III IV explained","draft hood spillage test water heater"],
@@ -229,8 +229,8 @@ const Q = [
 ["u2",1,"The specific gravity of propane is about:",["1.52","0.6","1.0","0.3"],"Propane is about 1.5 times as heavy as air, so leaks collect in low areas."],
 ["u2",1,"Natural gas has a heating value of about:",["1,000 Btu/ft³","2,500 Btu/ft³","500 Btu/ft³","91,500 Btu/ft³"],"About 1,000 Btu/ft³ (≈ 37.3 MJ/m³). 91,500 is Btu per US gallon of liquid propane."],
 ["u2",2,"Propane vapour has a heating value of about:",["2,500 Btu/ft³","1,000 Btu/ft³","3,200 Btu/ft³","600 Btu/ft³"],"About 2,500 Btu/ft³ (≈ 93 MJ/m³)."],
-["u2",2,"What are the limits of flammability for propane in air?",["2.4 % to 9.5 %","4 % to 16 %","0.5 % to 2 %","20 % to 40 %"],"Propane burns only between about 2.4 % and 9.5 % gas in air."],
-["u2",2,"The lower limit of flammability for natural gas is about:",["4–5 % gas in air","0.5 % gas in air","15 % gas in air","25 % gas in air"],"Natural gas burns from about 4–5 % up to about 15–16 % gas in air."],
+["u2",2,"What are the limits of flammability for propane in air?",["2.4% to 9.5%","4% to 16%","0.5% to 2%","20% to 40%"],"Propane burns only between about 2.4% and 9.5% gas in air."],
+["u2",2,"The lower limit of flammability for natural gas is about:",["4–5% gas in air","0.5% gas in air","15% gas in air","25% gas in air"],"Natural gas burns from about 4–5% up to about 15–16% gas in air."],
 ["u2",1,"The main component of natural gas is:",["Methane","Propane","Butane","Hydrogen"],"Natural gas is mostly methane (CH₄)."],
 ["u2",1,"Complete combustion of natural gas produces:",["Carbon dioxide and water vapour","Carbon monoxide and soot","Hydrogen and oxygen","Methane and nitrogen dioxide"],"CO₂ + H₂O, along with the nitrogen that came in with the air."],
 ["u2",2,"How much air does 1 ft³ of natural gas need for complete combustion?",["About 10 ft³","About 2 ft³","About 24 ft³","About 50 ft³"],"Theoretically about 9.5 ft³, rounded to 10 : 1."],
@@ -240,7 +240,7 @@ const Q = [
 ["u2",2,"Flames lifting off the burner ports suggest:",["Too much primary air or over-firing","Not enough primary air","A dirty flame sensor","A cracked thermocouple"],"Too much primary air, or a mix leaving the ports too fast (high pressure), lifts the flame."],
 ["u2",3,"Large, lazy flames floating around the combustion chamber indicate:",["Lack of secondary air or a blocked vent, so shut it down","Normal operation on propane","A thermostat set too high","Correct primary air"],"Floating flames are starved of oxygen, often from a blocked vent or heat exchanger. Treat it as a hazard."],
 ["u2",3,"Flashback happens when:",["The mix leaves the ports slower than the flame burns","The orifice is too small","There is too much secondary air","Manifold pressure is too high"],"If port speed drops below flame speed (low pressure, enlarged ports), the flame burns back into the burner."],
-["u2",3,"The maximum theoretical (ultimate) CO₂ for natural gas combustion is about:",["11.7 %","3 %","20.9 %","50 %"],"About 11.7 % for natural gas (13.7 % for propane). Excess air lowers the measured CO₂."],
+["u2",3,"The maximum theoretical (ultimate) CO₂ for natural gas combustion is about:",["11.7%","3%","20.9%","50%"],"About 11.7% for natural gas (13.7% for propane). Excess air lowers the measured CO₂."],
 ["u2",2,"Propane boils at about:",["−42 °C","0 °C","−162 °C","100 °C"],"−42 °C (−44 °F), which is why it vaporizes in tanks at most outdoor temperatures."],
 ["u2",3,"One volume of liquid propane expands to about how many volumes of vapour?",["270","27","1,000","10"],"About 1 : 270. A small liquid leak makes a lot of vapour."],
 ["u2",2,"Why do burners run with some excess air?",["To ensure complete combustion","To raise flue temperature","To make the flame yellow","To reduce the draft"],"A margin of extra air makes sure all the fuel burns. Too much excess air wastes heat up the vent."],
@@ -258,7 +258,7 @@ const Q = [
 ["u3",2,"One therm equals:",["100,000 Btu","1,000 Btu","3,412 Btu","1,000,000 Btu"],"1 therm = 100,000 Btu."],
 ["u3",2,"1 kilowatt equals about:",["3,412 Btu/h","1,000 Btu/h","100,000 Btu/h","27.7 Btu/h"],"1 kW ≈ 3,412 Btu/h."],
 ["u3",3,"Under Boyle's law, if the absolute pressure of a gas doubles at constant temperature, its volume:",["Halves","Doubles","Stays the same","Quadruples"],"P₁V₁ = P₂V₂. Double the pressure and the volume halves."],
-["u3",3,"Gas flow through a fixed orifice changes with:",["The square root of the pressure","The pressure squared","The pressure directly","The temperature only"],"Q ∝ √P, so doubling pressure raises flow by about 41 %."],
+["u3",3,"Gas flow through a fixed orifice changes with:",["The square root of the pressure","The pressure squared","The pressure directly","The temperature only"],"Q ∝ √P, so doubling pressure raises flow by about 41%."],
 ["u3",3,"Pressure measured at a regulator outlet with all appliances off is called:",["Lock-up pressure","Operating pressure","Manifold pressure","Atmospheric pressure"],"With no flow the regulator closes tight at lock-up, which is slightly above its set point."],
 ["u3",2,"Manifold pressure should be checked:",["With the burner operating","With the gas valve off","Only on propane","With the meter removed"],"Manifold pressure is a flowing (dynamic) reading, taken while the burner fires."],
 // u4
@@ -286,7 +286,7 @@ const Q = [
 ["u5",2,"Gas coming out of a regulator vent usually means:",["A ruptured diaphragm","Normal operation","Low inlet pressure","A clean filter"],"The diaphragm seals the vent side. Gas there means it has failed."],
 ["u5",2,"In a two-stage propane system, the first-stage regulator usually delivers about:",["10 psig","11 in. w.c.","125 psig","2 in. w.c."],"The first stage drops tank pressure to about 10 psig."],
 ["u5",1,"The second-stage propane regulator usually delivers about:",["11 in. w.c.","3.5 in. w.c.","10 psig","7 in. w.c."],"About 11 in. w.c. to the appliances."],
-["u5",1,"Propane cylinders and tanks are filled to no more than:",["80 % liquid","50 % liquid","95 % liquid","100 % liquid"],"80 % leaves vapour space for the liquid to expand."],
+["u5",1,"Propane cylinders and tanks are filled to no more than:",["80% liquid","50% liquid","95% liquid","100% liquid"],"80% leaves vapour space for the liquid to expand."],
 ["u5",1,"An OPD on a propane cylinder:",["Prevents overfilling","Adds odorant","Regulates outlet pressure","Measures gas flow"],"Overfill prevention device."],
 ["u5",1,"Where should propane cylinders be stored?",["Outdoors, upright, away from building openings","In the basement","In an attached garage on its side","Inside a closet"],"Propane is heavier than air and pools in low areas, so store cylinders outdoors."],
 ["u5",2,"Propane vapour pressure in a tank:",["Rises as temperature rises","Is fixed at 11 in. w.c.","Falls as temperature rises","Depends only on how full the tank is"],"Vapour pressure follows temperature, not fill level."],
@@ -306,7 +306,7 @@ const Q = [
 ["u6",2,"Burners light, run a few seconds, shut off, retry, then lock out. The most likely cause is:",["A dirty or misplaced flame sensor","An empty propane tank","A high limit open from the start","A tripped breaker"],"The flame isn't being proven, so check and clean the flame sensor and its ground."],
 ["u6",3,"How should a flame rod be cleaned?",["Lightly, with fine steel wool or emery cloth","With a file","With water and soap only","Never; always replace it"],"Gently remove the oxide layer without scratching the rod."],
 ["u6",3,"A standing pilot flame should surround about how much of the thermocouple tip?",["10–13 mm (⅜–½ in.)","1 mm","50 mm","None; it should only touch the side"],"About the top ⅜ to ½ in."],
-["u6",2,"With 100 % shut-off, when the pilot fails:",["Both pilot and main gas shut off","Only the main gas shuts off","Only the pilot shuts off","Nothing happens"],"100 % shut-off closes everything."],
+["u6",2,"With 100% shut-off, when the pilot fails:",["Both pilot and main gas shut off","Only the main gas shuts off","Only the pilot shuts off","Nothing happens"],"100% shut-off closes everything."],
 // u7
 ["u7",1,"Ohm's law states:",["E = I × R","P = R ÷ I","E = P × R","I = E × R"],"Voltage = current × resistance."],
 ["u7",2,"In a series circuit:",["The same current flows through every load","Each load gets the full voltage","Resistance goes down as loads are added","Current splits between branches"],"Series: one path, same current, resistances add."],
@@ -325,8 +325,8 @@ const Q = [
 // u8
 ["u8",1,"The furnace temperature rise must be:",["Within the range on the rating plate","As high as possible","Below 10 °F","Exactly 100 °F"],"Check that supply minus return falls inside the listed range."],
 ["u8",2,"A temperature rise above the rating plate range usually means:",["Not enough airflow, such as a dirty filter","Too much airflow","Gas pressure too low","An oversized vent"],"Low airflow overheats the heat exchanger and trips the limit."],
-["u8",2,"A mid-efficiency (about 80 %) furnace is typically:",["Induced draft and Category I","Condensing and Category IV","Natural draft with a standing pilot only","Category III positive pressure"],"Mid-efficiency furnaces use an inducer and vent into Type B (Category I)."],
-["u8",1,"A high-efficiency (90 %+) furnace is:",["Condensing, with a secondary heat exchanger","Natural draft","Non-condensing Category I","Vented into a masonry chimney"],"It condenses flue gas to recover extra heat and is Category IV."],
+["u8",2,"A mid-efficiency (about 80%) furnace is typically:",["Induced draft and Category I","Condensing and Category IV","Natural draft with a standing pilot only","Category III positive pressure"],"Mid-efficiency furnaces use an inducer and vent into Type B (Category I)."],
+["u8",1,"A high-efficiency (90%+) furnace is:",["Condensing, with a secondary heat exchanger","Natural draft","Non-condensing Category I","Vented into a masonry chimney"],"It condenses flue gas to recover extra heat and is Category IV."],
 ["u8",2,"Condensate from a high-efficiency furnace is:",["Acidic, so it needs a proper drain and often a neutralizer","Clean drinking water","Alkaline and harmless","Flammable"],"Acidic condensate can corrode metal and drains."],
 ["u8",1,"The main danger of a cracked heat exchanger is:",["Flue products, including CO, entering the supply air","Higher efficiency","Noisy bearings","Low gas pressure"],"Treat it as an immediate hazard."],
 ["u8",2,"What is the correct start-up order for an induced-draft furnace with HSI?",["Inducer → pressure switch → igniter → gas valve → flame proof → blower","Blower → gas valve → inducer → igniter","Gas valve → igniter → inducer → blower","Igniter → blower → inducer → gas valve"],"Draft must be proven before ignition, and the blower comes on after the heat exchanger warms."],
@@ -360,7 +360,7 @@ const Q = [
 ["u10",1,"A T&P relief valve on a water heater opens at:",["150 psi or 99 °C (210 °F)","30 psi or 60 °C","12 psi or 49 °C","300 psi or 120 °C"],"150 psi / 210 °F is the standard setting."],
 ["u10",1,"The dip tube in a storage water heater:",["Brings cold water to the bottom of the tank","Holds the anode","Drains sediment","Carries flue gas"],"It keeps incoming cold water from mixing with the hot water at the top."],
 ["u10",1,"The anode rod's job is to:",["Corrode in place of the tank","Heat the water","Sense temperature","Hold the T&P valve"],"It's a sacrificial anode."],
-["u10",2,"An FVIR water heater is designed to:",["Stop flammable vapours outside the heater from being ignited","Raise efficiency to 95 %","Vent without a chimney","Run on oil"],"FVIR stands for flammable vapour ignition resistant."],
+["u10",2,"An FVIR water heater is designed to:",["Stop flammable vapours outside the heater from being ignited","Raise efficiency to 95%","Vent without a chimney","Run on oil"],"FVIR stands for flammable vapour ignition resistant."],
 ["u10",2,"To control Legionella and also prevent scalding, water is commonly:",["Stored at 60 °C or more and delivered at 49 °C or less through a mixing valve","Stored at 40 °C","Delivered at 70 °C","Stored at 30 °C"],"Hot storage controls bacteria; a tempering valve protects people."],
 ["u10",2,"A T&P discharge pipe must:",["Be full size with no valve, run down toward the floor, and have no threaded end","Be reduced to ¼ in.","Have a shut-off valve","Run upward to the ceiling"],"Nothing may restrict or block the relief path."],
 ["u10",2,"A typical residential hot-water boiler relief valve is set at:",["30 psi","150 psi","12 psi","3 psi"],"30 psi for typical residential hydronic boilers."],
@@ -404,14 +404,14 @@ const CARDS = [
 ["u2","Propane specific gravity","≈ 1.52 (heavier than air)"],
 ["u2","Natural gas heating value","≈ 1,000 Btu/ft³ (37.3 MJ/m³)"],
 ["u2","Propane heating value","≈ 2,500 Btu/ft³ (93 MJ/m³)"],
-["u2","Propane flammability range","2.4 – 9.5 % in air"],
-["u2","Natural gas flammability range","≈ 4 – 16 % in air"],
+["u2","Propane flammability range","2.4 – 9.5% in air"],
+["u2","Natural gas flammability range","≈ 4 – 16% in air"],
 ["u2","Air for 1 ft³ natural gas","≈ 10 ft³"],
 ["u2","Air for 1 ft³ propane","≈ 24 ft³"],
 ["u2","Yellow tipping","Not enough primary air"],
 ["u2","Lifting flames","Too much primary air or over-firing"],
 ["u2","Propane boiling point","−42 °C"],
-["u2","Ultimate CO₂, natural gas","≈ 11.7 %"],
+["u2","Ultimate CO₂, natural gas","≈ 11.7%"],
 ["u3","1 psi","≈ 27.7 in. w.c."],
 ["u3","1 kPa","≈ 4 in. w.c."],
 ["u3","Natural gas supply pressure","≈ 7 in. w.c."],
@@ -436,7 +436,7 @@ const CARDS = [
 ["u5","Gas out of a regulator vent","Ruptured diaphragm"],
 ["u5","Propane first stage","≈ 10 psig"],
 ["u5","Propane second stage","≈ 11 in. w.c."],
-["u5","Maximum propane fill","80 % liquid"],
+["u5","Maximum propane fill","80% liquid"],
 ["u5","Propane cylinder relief valve","In the vapour space, so stand it upright"],
 ["u6","Thermocouple output","≈ 25 – 30 mV DC"],
 ["u6","Thermopile output","Up to ≈ 750 mV"],
@@ -455,8 +455,8 @@ const CARDS = [
 ["u8","Furnace start-up order","Inducer → pressure switch → ignite → gas → prove → blower"],
 ["u8","Sensible heat (air)","Btu/h = 1.08 × CFM × ΔT"],
 ["u8","High temperature rise","Low airflow (dirty filter)"],
-["u8","Mid-efficiency furnace","≈ 80 %, Category I"],
-["u8","High-efficiency furnace","≥ 90 %, Category IV, condensing"],
+["u8","Mid-efficiency furnace","≈ 80%, Category I"],
+["u8","High-efficiency furnace","≥ 90%, Category IV, condensing"],
 ["u8","Cracked heat exchanger","Immediate hazard: CO into the air"],
 ["u8","Return air never from","A garage"],
 ["u9","Category I","Negative, non-condensing, Type B"],
