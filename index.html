@@ -271,7 +271,27 @@ body.auth #top,body.auth #tabs{display:none}
 @keyframes inF{from{opacity:0;transform:translateX(26px)}}
 @keyframes inB{from{opacity:0;transform:translateX(-26px)}}
 @keyframes inT{from{opacity:0;transform:translateY(10px)}}
-#top h1{animation:inT .3s ease-out}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* opening slam */
+.auth{position:relative;z-index:3}
+#main .auth.pre{animation:none!important;opacity:0}
+#main .auth.slam{animation:slam .48s cubic-bezier(.5,0,.75,0) both}
+@keyframes slam{0%{opacity:0;transform:scale(2.3) translateY(-24px);filter:blur(6px)}68%{opacity:1;transform:scale(.965);filter:blur(0)}82%{transform:scale(1.018)}100%{opacity:1;transform:none}}
+#main .auth.slam.shake{animation:shk .42s linear}
+.cracks.shake{animation:shk .42s linear}
+@keyframes shk{0%{transform:translate(0,0)}10%{transform:translate(-9px,6px) rotate(-.6deg)}20%{transform:translate(8px,-7px) rotate(.5deg)}32%{transform:translate(-6px,-4px)}44%{transform:translate(5px,5px)}58%{transform:translate(-3px,2px)}72%{transform:translate(2px,-2px)}100%{transform:none}}
+.cracks{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none}
+.cracks path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:crk .38s cubic-bezier(.2,.8,.3,1) forwards}
+.cracks .crs{stroke:light-dark(rgba(255,255,255,.95),rgba(0,0,0,.85));stroke-width:4.5}
+.cracks .crm{stroke:light-dark(rgba(22,24,27,.55),rgba(235,238,242,.5));stroke-width:1.6}
+.cracks .crb{stroke:light-dark(rgba(22,24,27,.4),rgba(235,238,242,.36));stroke-width:1.1;animation-delay:.12s}
+.cracks .crring{fill:none;stroke:var(--yel);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring .5s ease-out}
+@keyframes crk{to{stroke-dashoffset:0}}
+@keyframes ring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(7)}}
+.gate{position:fixed;inset:0;z-index:50;border:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;color:var(--ink3);font:600 14px var(--body);letter-spacing:.14em;text-transform:uppercase;transition:opacity .25s}
+.gate img{width:120px;height:120px;border-radius:22%;box-shadow:0 12px 34px rgba(0,0,0,.35);animation:lp 1.6s ease-in-out infinite}
+.gate span{animation:blink 1.6s ease-in-out infinite}
+.gate.out{opacity:0;pointer-events:none}
+@keyframes blink{50%{opacity:.35}}#top h1{animation:inT .3s ease-out}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <div id="app">
@@ -287,5 +307,5 @@ body.auth #top,body.auth #tabs{display:none}
 </div>
 <script src="config.js?v=3"></script>
 <script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>

@@ -353,6 +353,7 @@ function render() {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === R.tab));
   document.body.classList.toggle('focus', ['bfind', 'bvs', 'bplay', 'erun', 'auth', 'boot'].includes(R.v));
   document.body.classList.toggle('auth', ['auth', 'boot'].includes(R.v));
+  if (R.v !== 'auth') document.querySelectorAll('.cracks,#gate').forEach(e => e.remove());
   (V[R.v] || V.home)();
   for (const k in INIT) if (document.getElementById(k)) INIT[k]();
 }
@@ -361,6 +362,73 @@ const V = {};
 /* ---------- start-up, sign-in and account ---------- */
 let AM = 'signup', WIPE = false;
 const LOGO = (cls = '') => `<img class="banner ${cls}" src="banner.jpg" alt="GasPass">`;
+
+/* ---------- opening slam: sound, cracks, "Welcome!" ---------- */
+let INTRO = false, AC = null;
+try { if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } } catch (e) {}
+function audio() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } return AC; }
+function slamSound() {
+  const ac = audio(); if (!ac) return; const t = ac.currentTime + .01;
+  const out = ac.createDynamicsCompressor(); out.threshold.value = -10; out.ratio.value = 6; out.connect(ac.destination);
+  const env = (node, peak, attack, decay) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + decay); node.connect(g); g.connect(out); return g; };
+  const noise = secs => { const b = ac.createBuffer(1, Math.floor(ac.sampleRate * secs), ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ac.createBufferSource(); s.buffer = b; return s; };
+  // deep body thump
+  const o = ac.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(34, t + .45); env(o, 1, .004, .75); o.start(t); o.stop(t + .8);
+  // sub hit
+  const o2 = ac.createOscillator(); o2.type = 'triangle'; o2.frequency.setValueAtTime(70, t); o2.frequency.exponentialRampToValueAtTime(28, t + .3); env(o2, .7, .002, .5); o2.start(t); o2.stop(t + .55);
+  // impact smack
+  const n = noise(.4), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(300, t + .25); n.connect(lp); env(lp, .9, .002, .3); n.start(t);
+  // glass-like crackle as the cracks spread
+  for (let i = 0; i < 9; i++) { const k = noise(.05), hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500 + Math.random() * 3500; k.connect(hp); const g = ac.createGain(), tt = t + .02 + i * .028 + Math.random() * .02; g.gain.setValueAtTime(.0001, tt); g.gain.exponentialRampToValueAtTime(.35 - i * .03, tt + .002); g.gain.exponentialRampToValueAtTime(.0001, tt + .04); hp.connect(g); g.connect(out); k.start(tt); }
+}
+function sayWelcome() {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance('Welcome!'), vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    const pref = [/Aria.*Natural/i, /Jenny.*Natural/i, /Natural/i, /Google US English/i, /Samantha/i, /Ava/i, /Zira/i, /en-US/i];
+    for (const re of pref) { const v = vs.find(x => re.test(x.name) || re.test(x.lang)); if (v) { u.voice = v; break; } }
+    u.pitch = 1.35; u.rate = 1.05; u.volume = 1; speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function crackSVG(cx, cy) {
+  const W = innerWidth, H = innerHeight, R = Math.random; let d = '', d2 = '';
+  const rays = 12, ends = [];
+  for (let i = 0; i < rays; i++) {
+    let a = i / rays * Math.PI * 2 + (R() - .5) * .35, x = cx, y = cy, len = 0; const L = 230 + R() * 300; const pts = [];
+    d += `M${x.toFixed(1)} ${y.toFixed(1)}`;
+    while (len < L) {
+      const st = 16 + R() * 34; a += (R() - .5) * .55; x += Math.cos(a) * st; y += Math.sin(a) * st; len += st; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; pts.push([x, y]);
+      if (len > 90 && R() < .22) { let bx = x, by = y, ba = a + (R() < .5 ? -1 : 1) * (.5 + R() * .5); d2 += `M${bx.toFixed(1)} ${by.toFixed(1)}`; for (let k = 0; k < 2 + R() * 2; k++) { const s2 = 12 + R() * 22; ba += (R() - .5) * .5; bx += Math.cos(ba) * s2; by += Math.sin(ba) * s2; d2 += `L${bx.toFixed(1)} ${by.toFixed(1)}`; } }
+    }
+    ends.push(pts);
+  }
+  // a broken ring of fractures joining neighbouring rays
+  for (let i = 0; i < rays; i++) { if (R() < .35) continue; const p = ends[i], q = ends[(i + 1) % rays], k = Math.min(p.length, q.length) - 1, j = Math.max(2, Math.floor(k * (.4 + R() * .3))); if (j >= k) continue; const m = [(p[j][0] + q[j][0]) / 2 + (R() - .5) * 14, (p[j][1] + q[j][1]) / 2 + (R() - .5) * 14]; d2 += `M${p[j][0].toFixed(1)} ${p[j][1].toFixed(1)}L${m[0].toFixed(1)} ${m[1].toFixed(1)}L${q[j][0].toFixed(1)} ${q[j][1].toFixed(1)}`; }
+  return `<svg class="cracks" viewBox="0 0 ${W} ${H}" aria-hidden="true"><circle class="crring" cx="${cx}" cy="${cy}" r="40"/><path class="crs" pathLength="1" d="${d}"/><path class="crm" pathLength="1" d="${d}"/><path class="crb" pathLength="1" d="${d2}"/></svg>`;
+}
+function slamIn() {
+  const box = main.querySelector('.auth'); if (!box) return;
+  box.classList.remove('pre'); box.classList.add('slam');
+  later(() => {
+    slamSound();
+    const r = box.querySelector('.aform').getBoundingClientRect();
+    document.querySelectorAll('.cracks').forEach(c => c.remove());
+    document.body.insertAdjacentHTML('beforeend', crackSVG(r.left + r.width / 2, r.top + r.height * .35));
+    box.classList.add('shake'); const c = $('.cracks'); if (c) c.classList.add('shake');
+    later(() => box.classList.remove('shake', 'slam'), 420);
+    later(sayWelcome, 380);
+    later(() => { const f = $('#an') || $('#ae'); if (f && matchMedia('(pointer:fine)').matches) f.focus({ preventScroll: true }); }, 700);
+  }, 330);
+}
+function introStart() {
+  const box = main.querySelector('.auth'); if (!box) return; box.classList.add('pre');
+  const ac = audio();
+  if (ac && ac.state === 'running') { slamIn(); return; }
+  // browsers only allow sound after a tap, so ask for one first
+  document.body.insertAdjacentHTML('beforeend', `<button class="gate" id="gate" aria-label="Tap to start"><img src="logo.jpg" alt=""><span>Tap to start</span></button>`);
+  $('#gate').onclick = () => { const a = audio(); if (a) a.resume(); try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} const g = $('#gate'); g.classList.add('out'); setTimeout(() => g.remove(), 260); slamIn(); };
+}
 V.boot = () => {
   topEl.innerHTML = '';
   main.innerHTML = `<div class="auth"><div class="ahero">${LOGO(BOOTERR ? '' : 'pulse')}${BOOTERR ? `<p style="margin-top:20px">${esc(BOOTERR)}</p><button class="btn" data-act="retry-boot">Try again</button>` : ''}</div></div>`;
@@ -392,7 +460,7 @@ V.auth = () => {
       else { await AUTH.login(em, pw); if (!FB) go({ v: 'home', tab: 'home' }); }
     } catch (x) { signingUp = false; fail(authMsg(x)); }
   };
-  (su ? $('#an') : $('#ae')).focus({ preventScroll: true });
+  if (!INTRO) { INTRO = true; introStart(); } else (su ? $('#an') : $('#ae')).focus({ preventScroll: true });
 };
 V.me = () => {
   header('Account', 'tab-home');
