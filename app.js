@@ -395,7 +395,7 @@ function crackSVG(cx, cy) {
   const W = innerWidth, H = innerHeight, R = Math.random; let d = '', d2 = '';
   const rays = 12, ends = [];
   for (let i = 0; i < rays; i++) {
-    let a = i / rays * Math.PI * 2 + (R() - .5) * .35, x = cx, y = cy, len = 0; const L = 230 + R() * 300; const pts = [];
+    let a = i / rays * Math.PI * 2 + (R() - .5) * .35, x = cx, y = cy, len = 0; const L = 260 + R() * 320; const pts = [];
     d += `M${x.toFixed(1)} ${y.toFixed(1)}`;
     while (len < L) {
       const st = 16 + R() * 34; a += (R() - .5) * .55; x += Math.cos(a) * st; y += Math.sin(a) * st; len += st; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; pts.push([x, y]);
